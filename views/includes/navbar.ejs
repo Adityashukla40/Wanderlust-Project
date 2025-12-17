@@ -1,0 +1,44 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings">
+        <i class="fa-regular fa-compass"></i>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="navbar-nav">
+          <a class="nav-link" href="/listings">Explore</a>
+      </div>
+
+    <div class="navbar-search-wrapper">
+  <form class="navbar-search" role="search" action="/listings" method="GET">
+    <input
+      type="search"
+      name="search"
+      placeholder="Search destination"
+      class="navbar-search-input"
+      value="<%= search || '' %>"
+    >
+    <button type="submit" class="navbar-search-btn">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      Search
+    </button>
+  </form>
+</div>
+
+
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+        <% if(!currUser) { %>  
+          <a class="nav-link" href="/signup"><b>Sign up</b></a>
+          <a class="nav-link" href="/login"><b>Log in</b></a>
+          <% } %>
+
+           <% if(currUser) { %> 
+          <a class="nav-link" href="/logout"><b>Log out</b></a>
+          <% } %>
+      </div>
+    </div>
+</div>
+</nav>

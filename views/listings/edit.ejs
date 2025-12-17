@@ -1,0 +1,83 @@
+<% layout("/layouts/boilerplate") %>
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h3>Edit Your Listing</h3>
+    <form
+      method="POST" 
+      action="/listings/<%= listing._id %>?_method=PUT" 
+      novalidate 
+      class="needs-validation"
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required>
+        <div class="valid-feedback">Title looks good!</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="listing[description]" class="form-control" required><%= listing.description %></textarea>
+        <div class="invalid-feedback">Please enter a short description</div>
+      </div>
+
+      <div class="mb-3 pre-image">
+        Original Listing Image
+        <br>
+        <img src="<%= originalImageUrl %>" alt="Listing Image">
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload New Image</label>
+        <input name="listing[image]" type="file" class="form-control">
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price</label>
+          <input name="listing[price]" value="<%= listing.price %>" class="form-control" required>
+          <div class="invalid-feedback">Price should be valid</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">Country</label>
+          <input name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" required>
+          <div class="invalid-feedback">Country should be valid</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input name="listing[location]" value="<%= listing.location %>" type="text" class="form-control" id="location" required>
+        <div class="invalid-feedback">Location should be valid</div>
+      </div>
+
+      <!-- Category Section -->
+      <div class="mb-3">
+        <label class="form-label">Category</label>
+        <div class="d-flex flex-wrap gap-3">
+          <% const categories = [
+            "Trending","Rooms","Iconic-Cities","Mountains",
+            "Castles","Amazing-Pools","Camping","Farm",
+            "Arctic","Tree-House"
+          ]; %>
+
+          <% categories.forEach(cat => { %>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                name="listing[category][]"
+                value="<%= cat %>"
+                <%= listing.category && listing.category.includes(cat) ? "checked" : "" %>
+              >
+              <label class="form-check-label"><%= cat %></label>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+
+      <button class="btn dark-btn edit-btn mt-3">EDIT</button>
+    </form>
+  </div>
+</div>
