@@ -97,6 +97,11 @@ app.use("/listings", listings);
 app.use("/listings/:id/reviews", reviewRaute);
 app.use("/", userRaute);
 
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
+
+
 app.all(/.*/, (req, res, next) => {
   next(new ExpressError(404, "Page Not Found!"));
 });
